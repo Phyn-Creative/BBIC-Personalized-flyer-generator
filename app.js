@@ -18,8 +18,8 @@
  ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
  // Church identity is presented as a prominent, centered masthead
- trackedText(config.churchName,540,108,`800 ${fit(config.churchName,940,68,48)}px 'Playfair Display'`,C.cream,4,"center");
- trackedText(config.churchSubname,540,151,`800 ${fit(config.churchSubname,940,31,23)}px 'DM Sans'`,C.gold,4,"center");
+ trackedText(config.churchName,540,108,`800 ${fit(config.churchName,940,82,56)}px 'Playfair Display'`,C.cream,4,"center");
+ trackedText(config.churchSubname,540,151,`800 ${fit(config.churchSubname,940,38,27)}px 'DM Sans'`,C.gold,4,"center");
  ctx.fillStyle=C.gold;ctx.fillRect(430,171,220,4);
  // Theme label points directly to the message
  const themeCenter=298;
@@ -51,7 +51,7 @@
  // Three-line headline, optically centred in the space beside the portrait
  text("TIME",themeCenter,430,`800 ${fit("TIME",390,76,66)}px 'DM Sans'`,C.cream,"center");
  text("TO",themeCenter,510,`800 ${fit("TO",390,76,66)}px 'DM Sans'`,C.cream,"center");
- text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,91,76)}px 'Playfair Display'`,C.gold,"center");
+ text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,91,76)}px 'Playfair Display'`,C.cream,"center");
  
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
@@ -68,7 +68,7 @@
  ctx.textAlign="left";firstParts.forEach(p=>{ctx.fillStyle=p.color;ctx.fillText(p.value,firstX,875);firstX+=ctx.measureText(p.value).width;});
  const attendeePlace=(locationInput.value.trim()||"YOUR LOCATION").toUpperCase()+" is attending ";
  const eventTitle=config.programmeName.toUpperCase();
- const secondFont=`700 ${fit(attendeePlace+eventTitle,850,27,16)}px 'DM Sans'`;
+ const secondFont=`700 ${fit(attendeePlace+eventTitle,850,35,21)}px 'DM Sans'`;
  ctx.font=secondFont;
  let secondX=540-(ctx.measureText(attendeePlace).width+ctx.measureText(eventTitle).width)/2;
  ctx.textAlign="left";ctx.fillStyle="#315b49";ctx.fillText(attendeePlace,secondX,932);
