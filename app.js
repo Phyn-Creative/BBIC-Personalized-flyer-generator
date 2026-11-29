@@ -5,12 +5,15 @@
  let photo=null,generated=false,cropImage=null,cropZoom=1,cropOffsetX=0,cropOffsetY=0,cropDragging=false,cropPointerX=0,cropPointerY=0;
  const cropModal=document.getElementById("cropModal"),cropCanvas=document.getElementById("cropCanvas"),cropCtx=cropCanvas.getContext("2d"),cropZoomInput=document.getElementById("cropZoom"),cropApply=document.getElementById("cropApply"),cropCancel=document.getElementById("cropCancel");
  document.getElementById("brandChurch").textContent=config.churchName;document.querySelector(".brand small").textContent=config.churchSubname;
+ const backgroundImage=new Image();backgroundImage.src="./covenant-summit-background.jpg";backgroundImage.onload=()=>draw();
  const text=(value,x,y,font,color,align="left")=>{ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(value,x,y)};
  const trackedText=(value,x,y,font,color,spacing=2,align="left")=>{ctx.font=font;ctx.fillStyle=color;const chars=[...value];const width=chars.reduce((n,ch)=>n+ctx.measureText(ch).width,0)+Math.max(0,chars.length-1)*spacing;let px=align==="center"?x-width/2:align==="right"?x-width:x;ctx.textAlign="left";for(const ch of chars){ctx.fillText(ch,px,y);px+=ctx.measureText(ch).width+spacing;}};
  function fit(value,max,font,min=18){let s=font;ctx.font=`700 ${s}px 'DM Sans'`;while(ctx.measureText(value).width>max&&s>min){s--;ctx.font=`700 ${s}px 'DM Sans'`;}return s;}
  function draw(){
  const C=config.colors;ctx.clearRect(0,0,1080,1350);
- const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,C.deep);bg.addColorStop(.58,"#173b31");bg.addColorStop(1,"#0b211c");ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ // Full-bleed user-supplied Covenant Summit artwork, softened behind the live flyer content.
+ if(backgroundImage.complete&&backgroundImage.naturalWidth){ctx.save();ctx.filter="blur(16px)";ctx.drawImage(backgroundImage,-28,-28,1136,1406);ctx.restore();}else{const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,C.deep);bg.addColorStop(.58,"#173b31");bg.addColorStop(1,"#0b211c");ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);}
+ ctx.fillStyle="rgba(16,43,37,.43)";ctx.fillRect(0,0,1080,1350);
  // restrained architectural framing
  ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
