@@ -34,10 +34,13 @@
  ctx.strokeStyle="rgba(197,164,92,.65)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,cr-7,0,Math.PI*2);ctx.stroke();
  for(let a=0;a<12;a++){const ang=a*Math.PI/6,major=a%3===0,inner=major?cr-13:cr-10,outer=cr-5;ctx.strokeStyle=major?C.cream:C.gold;ctx.lineWidth=major?2.5:1.4;ctx.beginPath();ctx.moveTo(cx+Math.sin(ang)*inner,cy-Math.cos(ang)*inner);ctx.lineTo(cx+Math.sin(ang)*outer,cy-Math.cos(ang)*outer);ctx.stroke();}
  ctx.lineCap="round";ctx.strokeStyle=C.cream;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy+3);ctx.lineTo(cx-1,cy-20);ctx.stroke();ctx.strokeStyle=C.gold;ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+19,cy+11);ctx.stroke();ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();ctx.lineCap="butt";
- // Refined, classical display lettering for the theme headline
- text("TIME",themeCenter,430,`800 ${fit("TIME",420,100,78)}px 'Nunito Sans'`,"#173B31","center");
- text("TO",themeCenter,510,`800 ${fit("TO",420,100,78)}px 'Nunito Sans'`,"#173B31","center");
- text("GATHER",themeCenter,602,`800 ${fit("GATHER",460,116,88)}px 'Nunito Sans'`,"#173B31","center");
+ // Elegant handwritten display lettering gives the theme a graceful, expressive finish
+ ctx.save();
+ ctx.shadowColor="rgba(23,59,49,.18)";ctx.shadowBlur=8;ctx.shadowOffsetY=3;
+ text("Time",themeCenter,438,"700 116px 'Dancing Script'","#173B31","center");
+ text("to",themeCenter,520,"700 104px 'Dancing Script'","#173B31","center");
+ text("Gather",themeCenter,620,"700 142px 'Dancing Script'","#173B31","center");
+ ctx.restore();
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
  if(photo){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();const scale=Math.max(pw/photo.width,ph/photo.height),sw=pw/scale,sh=ph/scale;ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,px,py,pw,ph);ctx.restore();}
