@@ -56,7 +56,7 @@
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
  if(photo){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();const scale=Math.max(pw/photo.width,ph/photo.height),sw=pw/scale,sh=ph/scale;ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,px,py,pw,ph);ctx.restore();}
- else{ctx.fillStyle="#24483c";ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.fill();text("YOUR PORTRAIT",px+pw/2,py+ph/2,"700 20px 'Playfair Display'","#c5a45c","center");}
+ else{ctx.fillStyle="#24483c";ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.fill();text("YOUR PORTRAIT",px+pw/2,py+ph/2,"italic 700 22px 'Playfair Display'","#8a641e","center");}
  ctx.strokeStyle=C.gold;ctx.lineWidth=4;ctx.strokeRect(px,py,pw,ph);ctx.strokeStyle="rgba(246,242,232,.65)";ctx.lineWidth=1;ctx.strokeRect(px+11,py+11,pw-22,ph-22);
  // Personalised attendee details
  ctx.fillStyle=C.cream;ctx.fillRect(76,810,928,160);ctx.fillStyle=C.gold;ctx.fillRect(76,810,9,160);
@@ -80,7 +80,7 @@
  text("TIME",656,1018,"italic 700 16px 'Playfair Display'","#8a641e");
  trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#142747",2);
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(76,1090,928,2);
- text("VENUE",76,1130,"700 13px 'Playfair Display'","#d7c28f");
+ text("VENUE",76,1130,"italic 700 16px 'Playfair Display'","#8a641e");
  trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,27,19)}px 'Playfair Display'`,"#142747",1.5);
  const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,21,16)}px 'Playfair Display'`,"#173b31",.8);
  text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 18px 'Playfair Display'","#8a641e");
