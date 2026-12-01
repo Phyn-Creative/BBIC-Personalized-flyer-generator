@@ -19,7 +19,7 @@
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
  // Church identity is presented as a prominent, centered masthead
  const fullChurchName=`${config.churchName} ${config.churchSubname}`.toUpperCase();
- trackedText(fullChurchName,540,126,`700 ${fit(fullChurchName,940,58,30)}px 'Playfair Display'`,"#FFFFFF",1.5,"center");
+ trackedText(fullChurchName,540,126,`700 ${fit(fullChurchName,940,58,30)}px 'Playfair Display'`,"#111111",1.5,"center");
  ctx.fillStyle=C.gold;ctx.fillRect(430,171,220,4);
  // Theme label points directly to the message
  const themeCenter=298;
@@ -30,29 +30,14 @@
  ctx.fillRect(themeCenter+72,236,36,2);
  // A proper clock face: twelve markers, distinct hands and a clear centre pin
  const cx=themeCenter,cy=316,cr=39;
- ctx.save();
- ctx.shadowColor="rgba(197,164,92,.25)";ctx.shadowBlur=14;
- ctx.strokeStyle=C.gold;ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.stroke();
- ctx.restore();
- ctx.strokeStyle="rgba(197,164,92,.65)";ctx.lineWidth=1;
- ctx.beginPath();ctx.arc(cx,cy,cr-7,0,Math.PI*2);ctx.stroke();
- for(let a=0;a<12;a++){
-   const ang=a*Math.PI/6,major=a%3===0,inner=major?cr-13:cr-10,outer=cr-5;
-   ctx.strokeStyle=major?C.cream:C.gold;ctx.lineWidth=major?2.5:1.4;
-   ctx.beginPath();ctx.moveTo(cx+Math.sin(ang)*inner,cy-Math.cos(ang)*inner);ctx.lineTo(cx+Math.sin(ang)*outer,cy-Math.cos(ang)*outer);ctx.stroke();
- }
- // Hands are set as a visual symbol of the moment to gather, not an event-time claim
- ctx.lineCap="round";ctx.strokeStyle=C.cream;ctx.lineWidth=4;
- ctx.beginPath();ctx.moveTo(cx,cy+3);ctx.lineTo(cx-1,cy-20);ctx.stroke();
- ctx.strokeStyle=C.gold;ctx.lineWidth=3.5;
- ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+19,cy+11);ctx.stroke();
- ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();
- ctx.lineCap="butt";
- // Three-line headline, optically centred in the space beside the portrait
-  text("TIME",themeCenter,430,`700 ${fit("TIME",390,82,68)}px 'Bodoni Moda'`,"#173B31","center");
-  text("TO",themeCenter,510,`italic 700 ${fit("TO",390,82,68)}px 'Bodoni Moda'`,"#B23A36","center");
-  text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,98,78)}px 'Bodoni Moda'`,"#173B31","center");
- 
+ ctx.save();ctx.shadowColor="rgba(197,164,92,.25)";ctx.shadowBlur=14;ctx.strokeStyle=C.gold;ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.stroke();ctx.restore();
+ ctx.strokeStyle="rgba(197,164,92,.65)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,cr-7,0,Math.PI*2);ctx.stroke();
+ for(let a=0;a<12;a++){const ang=a*Math.PI/6,major=a%3===0,inner=major?cr-13:cr-10,outer=cr-5;ctx.strokeStyle=major?C.cream:C.gold;ctx.lineWidth=major?2.5:1.4;ctx.beginPath();ctx.moveTo(cx+Math.sin(ang)*inner,cy-Math.cos(ang)*inner);ctx.lineTo(cx+Math.sin(ang)*outer,cy-Math.cos(ang)*outer);ctx.stroke();}
+ ctx.lineCap="round";ctx.strokeStyle=C.cream;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy+3);ctx.lineTo(cx-1,cy-20);ctx.stroke();ctx.strokeStyle=C.gold;ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+19,cy+11);ctx.stroke();ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();ctx.lineCap="butt";
+ // Refined, classical display lettering for the theme headline
+ text("TIME",themeCenter,430,`700 ${fit("TIME",390,82,68)}px 'Cinzel'`,"#173B31","center");
+ text("TO",themeCenter,510,`italic 700 ${fit("TO",390,82,68)}px 'Cinzel'`,"#B23A36","center");
+ text("GATHER",themeCenter,602,`700 ${fit("GATHER",420,98,78)}px 'Cinzel'`,"#173B31","center");
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
  if(photo){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();const scale=Math.max(pw/photo.width,ph/photo.height),sw=pw/scale,sh=ph/scale;ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,px,py,pw,ph);ctx.restore();}
@@ -60,30 +45,25 @@
  ctx.strokeStyle=C.gold;ctx.lineWidth=4;ctx.strokeRect(px,py,pw,ph);ctx.strokeStyle="rgba(246,242,232,.65)";ctx.lineWidth=1;ctx.strokeRect(px+11,py+11,pw-22,ph-22);
  // Personalised attendee details
  ctx.fillStyle=C.cream;ctx.fillRect(76,810,928,160);ctx.fillStyle=C.gold;ctx.fillRect(76,810,9,160);
- // Centre the attendee statement and use distinct accent colours for the name and event
  const attendeeName=(nameInput.value.trim()||"YOUR NAME").toUpperCase();
  const firstParts=[{value:"I, ",color:"#111111"},{value:attendeeName,color:"#173B31"},{value:" from",color:"#111111"}];
  ctx.font=`700 ${fit("I "+attendeeName+" from",850,43,25)}px 'Playfair Display'`;
- let firstX=540-firstParts.reduce((sum,p)=>sum+ctx.measureText(p.value).width,0)/2;
- ctx.textAlign="left";firstParts.forEach(p=>{ctx.fillStyle=p.color;ctx.fillText(p.value,firstX,875);firstX+=ctx.measureText(p.value).width;});
- const attendeePlace=(locationInput.value.trim()||"YOUR LOCATION").toUpperCase()+" is attending ";
- const eventTitle=config.programmeName.toUpperCase();
- const secondFont=`700 ${fit(attendeePlace+eventTitle,850,35,21)}px 'Playfair Display'`;
- ctx.font=secondFont;
- let secondX=540-(ctx.measureText(attendeePlace).width+ctx.measureText(eventTitle).width)/2;
- ctx.textAlign="left";ctx.fillStyle="#111111";ctx.fillText(attendeePlace,secondX,932);
- secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#C5A45C";ctx.fillText(eventTitle,secondX,932);
+ let firstX=540-firstParts.reduce((sum,p)=>sum+ctx.measureText(p.value).width,0)/2;ctx.textAlign="left";firstParts.forEach(p=>{ctx.fillStyle=p.color;ctx.fillText(p.value,firstX,875);firstX+=ctx.measureText(p.value).width;});
+ const attendeePlace=(locationInput.value.trim()||"YOUR LOCATION").toUpperCase()+" is attending ",eventTitle=config.programmeName.toUpperCase();
+ const secondFont=`700 ${fit(attendeePlace+eventTitle,850,35,21)}px 'Playfair Display'`;ctx.font=secondFont;
+ let secondX=540-(ctx.measureText(attendeePlace).width+ctx.measureText(eventTitle).width)/2;ctx.textAlign="left";ctx.fillStyle="#111111";ctx.fillText(attendeePlace,secondX,932);secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#C5A45C";ctx.fillText(eventTitle,secondX,932);
  // Date and daily time sit side by side in a balanced two-column row
-  text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#FFFFFF");
-  text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#FFFFFF");
+ text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#FFFFFF");
+ text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#FFFFFF");
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(610,1004,2,76);
-  text("TIME",656,1018,"italic 700 16px 'Playfair Display'","#ffffff");
-  trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#FFFFFF",2);
-  ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(76,1090,928,2);
-  text("VENUE",76,1130,"italic 700 16px 'Playfair Display'","#ffffff");
-  trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,27,19)}px 'Playfair Display'`,"#FFFFFF",1.5);
-  const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,21,16)}px 'Playfair Display'`,"#FFFFFF",.8);
-  text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 18px 'Playfair Display'","#FFFFFF");
+ text("TIME",656,1018,"italic 700 16px 'Playfair Display'","#ffffff");
+ trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#FFFFFF",2);
+ ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(76,1090,928,2);
+ // Venue label, auditorium name and address are all black
+ text("VENUE",76,1130,"italic 700 16px 'Playfair Display'","#111111");
+ trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,27,19)}px 'Playfair Display'`,"#111111",1.5);
+ const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,21,16)}px 'Playfair Display'`,"#111111",.8);
+ text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 18px 'Playfair Display'","#FFFFFF");
  }
  function err(message){errorMessage.textContent=message;}
  function setReady(){generated=true;emptyOverlay.hidden=true;downloadButton.disabled=whatsappButton.disabled=false;}
@@ -98,7 +78,8 @@
  cropCanvas.addEventListener("pointerup",()=>cropDragging=false);cropCanvas.addEventListener("pointercancel",()=>cropDragging=false);
  cropCancel.addEventListener("click",()=>{cropModal.hidden=true;photoInput.value="";});
  cropApply.addEventListener("click",()=>{const result=new Image();result.onload=()=>{photo=result;cropModal.hidden=true;document.getElementById("uploadHint").textContent="Your cropped portrait is ready";render();};result.src=cropCanvas.toDataURL("image/png");});
- photoInput.addEventListener("change",()=>{err("");const file=photoInput.files&&photoInput.files[0];if(!file)return;if(!file.type.startsWith("image/")){err("Please choose an image file.");return;}if(file.size>12*1024*1024){err("Please choose a photo smaller than 12 MB.");return;}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{openCrop(img,file);URL.revokeObjectURL(url);};img.onerror=()=>{err("We couldn't read that image. Please try another photo.");URL.revokeObjectURL(url);};img.src=url;}); previewButton.addEventListener("click",()=>{err("");if(!photo){err("Please add your portrait first.");photoInput.focus();return;}if(!nameInput.value.trim()){err("Please enter your name.");nameInput.focus();return;}if(!locationInput.value.trim()){err("Please enter your location.");locationInput.focus();return;}render();});
+ photoInput.addEventListener("change",()=>{err("");const file=photoInput.files&&photoInput.files[0];if(!file)return;if(!file.type.startsWith("image/")){err("Please choose an image file.");return;}if(file.size>12*1024*1024){err("Please choose a photo smaller than 12 MB.");return;}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{openCrop(img,file);URL.revokeObjectURL(url);};img.onerror=()=>{err("We couldn't read that image. Please try another photo.");URL.revokeObjectURL(url);};img.src=url;});
+ previewButton.addEventListener("click",()=>{err("");if(!photo){err("Please add your portrait first.");photoInput.focus();return;}if(!nameInput.value.trim()){err("Please enter your name.");nameInput.focus();return;}if(!locationInput.value.trim()){err("Please enter your location.");locationInput.focus();return;}render();});
  [nameInput,locationInput].forEach(el=>el.addEventListener("input",()=>{if(generated)draw();}));
  downloadButton.addEventListener("click",()=>{if(!generated)return;const a=document.createElement("a");a.download=filename();a.href=canvas.toDataURL("image/png");a.click();});
  whatsappButton.addEventListener("click",async()=>{if(!generated)return;const blob=await flyerBlob();if(!blob)return;const file=new File([blob],filename(),{type:"image/png"});const siteUrl="https://bbic-personalized-flyer-generator.pastorisraelbabatunde.workers.dev/";const message=`I'm attending ${config.programmeName} — ${config.theme}! Join me from ${locationInput.value}.\n\n${config.date} | ${config.eventTime || "5:00 PM DAILY"}\n${config.venueName}.\n\nYou can create your own personalised flyer too! Visit the link below, add your photo and details, and share your invitation:\n${siteUrl}`;if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:config.programmeName,text:message});return;}catch(e){if(e.name==="AbortError")return;}}
