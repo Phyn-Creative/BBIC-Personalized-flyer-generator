@@ -17,8 +17,6 @@
  // restrained architectural framing
  ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
- // White tape gives dark masthead text a clean, high-contrast base.
- ctx.fillStyle="rgba(255,255,255,.88)";ctx.fillRect(54,78,972,70);
  // Church identity is presented as a prominent, centered masthead
  const fullChurchName=`${config.churchName} ${config.churchSubname}`.toUpperCase();
  trackedText(fullChurchName,540,126,`700 ${fit(fullChurchName,940,58,30)}px 'Playfair Display'`,"#111111",1.5,"center");
@@ -50,8 +48,6 @@
  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+19,cy+11);ctx.stroke();
  ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();
  ctx.lineCap="butt";
- // Soft white tape keeps the black headline readable over the artwork.
- ctx.fillStyle="rgba(255,255,255,.86)";ctx.fillRect(112,382,372,244);
  // Three-line headline, optically centred in the space beside the portrait
   text("TIME",themeCenter,430,`700 ${fit("TIME",390,82,68)}px 'Bodoni Moda'`,"#111111","center");
   text("TO",themeCenter,510,`italic 700 ${fit("TO",390,82,68)}px 'Bodoni Moda'`,"#111111","center");
@@ -77,8 +73,6 @@
  let secondX=540-(ctx.measureText(attendeePlace).width+ctx.measureText(eventTitle).width)/2;
  ctx.textAlign="left";ctx.fillStyle="#173b31";ctx.fillText(attendeePlace,secondX,932);
  secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#8a641e";ctx.fillText(eventTitle,secondX,932);
- // White tape panels anchor the date, time and venue details for contrast.
- ctx.fillStyle="rgba(255,255,255,.90)";ctx.fillRect(60,985,960,104);ctx.fillRect(60,1100,960,144);ctx.fillRect(60,1252,960,42);
  // Date and daily time sit side by side in a balanced two-column row
   text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#111111");
   text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#111111");
