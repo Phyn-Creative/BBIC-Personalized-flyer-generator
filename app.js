@@ -19,8 +19,7 @@
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
  // Church identity is presented as a prominent, centered masthead
  const fullChurchName=`${config.churchName} ${config.churchSubname}`.toUpperCase();
- trackedText(fullChurchName,540,126,`700 ${fit(fullChurchName,940,58,30)}px 'Playfair Display'`,"#ffffff",1.5,"center");
- ctx.save();ctx.strokeStyle="#ffffff";ctx.lineWidth=3;ctx.strokeRect(28,62,1024,86);ctx.restore();
+ trackedText(fullChurchName,540,126,`700 ${fit(fullChurchName,940,58,30)}px 'Playfair Display'`,"#111111",1.5,"center");
  ctx.fillStyle=C.gold;ctx.fillRect(430,171,220,4);
  // Theme label points directly to the message
  const themeCenter=298;
@@ -50,10 +49,9 @@
  ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();
  ctx.lineCap="butt";
  // Three-line headline, optically centred in the space beside the portrait
-  ctx.save();ctx.strokeStyle="#ffffff";ctx.lineWidth=3.5;ctx.strokeRect(72,388,500,245);ctx.restore();
-  text("TIME",themeCenter,430,`700 ${fit("TIME",390,76,66)}px 'Playfair Display'`,"#ffffff","center");
-  text("TO",themeCenter,510,`700 ${fit("TO",390,76,66)}px 'Playfair Display'`,"#ffffff","center");
-  text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,91,76)}px 'Playfair Display'`,"#ffffff","center");
+  text("TIME",themeCenter,430,`700 ${fit("TIME",390,82,68)}px 'Bodoni Moda'`,"#111111","center");
+  text("TO",themeCenter,510,`italic 700 ${fit("TO",390,82,68)}px 'Bodoni Moda'`,"#111111","center");
+  text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,98,78)}px 'Bodoni Moda'`,"#111111","center");
  
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
@@ -76,16 +74,16 @@
  ctx.textAlign="left";ctx.fillStyle="#173b31";ctx.fillText(attendeePlace,secondX,932);
  secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#8a641e";ctx.fillText(eventTitle,secondX,932);
  // Date and daily time sit side by side in a balanced two-column row
-  text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#ffffff");
-  text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#ffffff");
+  text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#111111");
+  text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#111111");
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(610,1004,2,76);
   text("TIME",656,1018,"italic 700 16px 'Playfair Display'","#ffffff");
-  trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#ffffff",2);
+  trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#111111",2);
   ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(76,1090,928,2);
   text("VENUE",76,1130,"italic 700 16px 'Playfair Display'","#ffffff");
-  trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,27,19)}px 'Playfair Display'`,"#ffffff",1.5);
-  const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,21,16)}px 'Playfair Display'`,"#ffffff",.8);
-  text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 18px 'Playfair Display'","#ffffff");
+  trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,27,19)}px 'Playfair Display'`,"#111111",1.5);
+  const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,21,16)}px 'Playfair Display'`,"#111111",.8);
+  text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 18px 'Playfair Display'","#111111");
  }
  function err(message){errorMessage.textContent=message;}
  function setReady(){generated=true;emptyOverlay.hidden=true;downloadButton.disabled=whatsappButton.disabled=false;}
