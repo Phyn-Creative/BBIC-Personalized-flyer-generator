@@ -49,8 +49,8 @@
  ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();
  ctx.lineCap="butt";
  // Three-line headline, optically centred in the space beside the portrait
- text("TIME",themeCenter,430,`800 ${fit("TIME",390,76,66)}px 'Playfair Display'`,C.cream,"center");
- text("TO",themeCenter,510,`800 ${fit("TO",390,76,66)}px 'Playfair Display'`,C.cream,"center");
+ text("TIME",themeCenter,430,`700 ${fit("TIME",390,76,66)}px 'Playfair Display'`,`#142747`,"center");
+ text("TO",themeCenter,510,`700 ${fit("TO",390,76,66)}px 'Playfair Display'`,`#142747`,"center");
  text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,91,76)}px 'Playfair Display'`,"#8a641e","center");
  
  // Portrait sits in its own right-hand column and never crosses the theme
@@ -77,7 +77,7 @@
  text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#8a641e");
  text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#142747");
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(610,1004,2,76);
- text("TIME",656,1018,"700 13px 'Playfair Display'","#d7c28f");
+ text("TIME",656,1018,"italic 700 16px 'Playfair Display'","#8a641e");
  trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#142747",2);
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(76,1090,928,2);
  text("VENUE",76,1130,"700 13px 'Playfair Display'","#d7c28f");
