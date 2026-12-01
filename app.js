@@ -18,14 +18,15 @@
  ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
  // Church identity is presented as a prominent, centered masthead
- trackedText(config.churchName,540,108,`800 ${fit(config.churchName,940,82,56)}px 'Playfair Display'`, "#142747",4,"center");
- trackedText(config.churchSubname,540,151,`800 ${fit(config.churchSubname,940,38,27)}px 'Playfair Display'`, "#315b49",4,"center");
+ const fullChurchName=`${config.churchName} ${config.churchSubname}`.toUpperCase();
+ trackedText(fullChurchName,540,126,`700 ${fit(fullChurchName,940,58,30)}px 'Playfair Display'`,"#ffffff",1.5,"center");
+ ctx.save();ctx.strokeStyle="#ffffff";ctx.lineWidth=3;ctx.strokeRect(28,62,1024,86);ctx.restore();
  ctx.fillStyle=C.gold;ctx.fillRect(430,171,220,4);
  // Theme label points directly to the message
  const themeCenter=298;
  ctx.fillStyle="rgba(197,164,92,.16)";ctx.fillRect(themeCenter-65,220,130,34);
  ctx.strokeStyle=C.gold;ctx.lineWidth=1.5;ctx.strokeRect(themeCenter-65,220,130,34);
- text("THEME",themeCenter,243,"italic 700 19px 'Playfair Display'","#8a641e","center");
+ text("THEME",themeCenter,243,"italic 700 19px 'Playfair Display'","#ffffff","center");
  ctx.fillStyle=C.gold;ctx.fillRect(themeCenter-108,236,36,2);
  ctx.fillRect(themeCenter+72,236,36,2);
  // A proper clock face: twelve markers, distinct hands and a clear centre pin
@@ -49,9 +50,10 @@
  ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();
  ctx.lineCap="butt";
  // Three-line headline, optically centred in the space beside the portrait
- text("TIME",themeCenter,430,`700 ${fit("TIME",390,76,66)}px 'Playfair Display'`,`#142747`,"center");
- text("TO",themeCenter,510,`700 ${fit("TO",390,76,66)}px 'Playfair Display'`,`#142747`,"center");
- text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,91,76)}px 'Playfair Display'`,"#8a641e","center");
+  ctx.save();ctx.strokeStyle="#ffffff";ctx.lineWidth=3.5;ctx.strokeRect(72,388,500,245);ctx.restore();
+  text("TIME",themeCenter,430,`700 ${fit("TIME",390,76,66)}px 'Playfair Display'`,"#ffffff","center");
+  text("TO",themeCenter,510,`700 ${fit("TO",390,76,66)}px 'Playfair Display'`,"#ffffff","center");
+  text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,91,76)}px 'Playfair Display'`,"#ffffff","center");
  
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
@@ -74,16 +76,16 @@
  ctx.textAlign="left";ctx.fillStyle="#173b31";ctx.fillText(attendeePlace,secondX,932);
  secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#8a641e";ctx.fillText(eventTitle,secondX,932);
  // Date and daily time sit side by side in a balanced two-column row
- text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#8a641e");
- text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#142747");
+  text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#ffffff");
+  text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#ffffff");
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(610,1004,2,76);
- text("TIME",656,1018,"italic 700 16px 'Playfair Display'","#8a641e");
- trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#142747",2);
- ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(76,1090,928,2);
- text("VENUE",76,1130,"italic 700 16px 'Playfair Display'","#8a641e");
- trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,27,19)}px 'Playfair Display'`,"#142747",1.5);
- const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,21,16)}px 'Playfair Display'`,"#173b31",.8);
- text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 18px 'Playfair Display'","#8a641e");
+  text("TIME",656,1018,"italic 700 16px 'Playfair Display'","#ffffff");
+  trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#ffffff",2);
+  ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(76,1090,928,2);
+  text("VENUE",76,1130,"italic 700 16px 'Playfair Display'","#ffffff");
+  trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,27,19)}px 'Playfair Display'`,"#ffffff",1.5);
+  const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,21,16)}px 'Playfair Display'`,"#ffffff",.8);
+  text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 18px 'Playfair Display'","#ffffff");
  }
  function err(message){errorMessage.textContent=message;}
  function setReady(){generated=true;emptyOverlay.hidden=true;downloadButton.disabled=whatsappButton.disabled=false;}
