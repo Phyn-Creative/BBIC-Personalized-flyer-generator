@@ -49,9 +49,9 @@
  ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();
  ctx.lineCap="butt";
  // Three-line headline, optically centred in the space beside the portrait
-  text("TIME",themeCenter,430,`700 ${fit("TIME",390,82,68)}px 'Bodoni Moda'`,"#FFFFFF","center");
-  text("TO",themeCenter,510,`italic 700 ${fit("TO",390,82,68)}px 'Bodoni Moda'`,"#FFFFFF","center");
-  text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,98,78)}px 'Bodoni Moda'`,"#FFFFFF","center");
+  text("TIME",themeCenter,430,`700 ${fit("TIME",390,82,68)}px 'Bodoni Moda'`,"#173B31","center");
+  text("TO",themeCenter,510,`italic 700 ${fit("TO",390,82,68)}px 'Bodoni Moda'`,"#B23A36","center");
+  text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,98,78)}px 'Bodoni Moda'`,"#173B31","center");
  
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
