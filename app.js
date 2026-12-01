@@ -12,7 +12,7 @@
  function draw(){
  const C=config.colors;ctx.clearRect(0,0,1080,1350);
  // Full-bleed user-supplied Covenant Summit artwork, softened behind the live flyer content.
- if(backgroundImage.complete&&backgroundImage.naturalWidth){ctx.save();ctx.globalAlpha=0.5;ctx.filter="blur(3px)";ctx.drawImage(backgroundImage,-28,-28,1136,1406);ctx.restore();}else{const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,C.deep);bg.addColorStop(.58,"#173B31");bg.addColorStop(1,"#0b211c");ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);}
+ if(backgroundImage.complete&&backgroundImage.naturalWidth){ctx.save();ctx.globalAlpha=0.5;ctx.filter="blur(6px)";ctx.drawImage(backgroundImage,-28,-28,1136,1406);ctx.restore();}else{const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,C.deep);bg.addColorStop(.58,"#173B31");bg.addColorStop(1,"#0b211c");ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);}
  ctx.fillStyle="rgba(16,43,37,.14)";ctx.fillRect(0,0,1080,1350);
  // restrained architectural framing
  ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
