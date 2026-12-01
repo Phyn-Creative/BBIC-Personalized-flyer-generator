@@ -41,7 +41,7 @@
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
  if(photo){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();const scale=Math.max(pw/photo.width,ph/photo.height),sw=pw/scale,sh=ph/scale;ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,px,py,pw,ph);ctx.restore();}
- else{ctx.fillStyle="#24483c";ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.fill();text("YOUR PORTRAIT",px+pw/2,py+ph/2,"italic 700 22px 'Playfair Display'","#FFFFFF","center");}
+ else{ctx.fillStyle="#24483c";ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.fill();text("YOUR PORTRAIT",px+pw/2,py+ph/2,"italic 700 26px 'Playfair Display'","#FFFFFF","center");}
  ctx.strokeStyle=C.gold;ctx.lineWidth=4;ctx.strokeRect(px,py,pw,ph);ctx.strokeStyle="rgba(246,242,232,.65)";ctx.lineWidth=1;ctx.strokeRect(px+11,py+11,pw-22,ph-22);
  // Personalised attendee details
  ctx.fillStyle=C.cream;ctx.fillRect(76,810,928,160);ctx.fillStyle=C.gold;ctx.fillRect(76,810,9,160);
@@ -56,11 +56,11 @@
  text("DATE",76,1018,"italic 700 20px 'Playfair Display'","#FFFFFF");
  text(config.date,76,1064,`700 ${fit(config.date,500,38,26)}px 'Playfair Display'`,"#FFFFFF");
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(610,1004,2,76);
- text("TIME",656,1018,"italic 700 16px 'Playfair Display'","#ffffff");
+ text("TIME",656,1018,"italic 700 20px 'Playfair Display'","#ffffff");
  trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 35px 'Playfair Display'","#FFFFFF",2);
  ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(76,1090,928,2);
  // Venue label, auditorium name and address are all black
- text("VENUE",76,1130,"italic 700 16px 'Playfair Display'","#111111");
+ text("VENUE",76,1130,"italic 700 20px 'Playfair Display'","#111111");
  trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,33,22)}px 'Playfair Display'`,"#111111",1.5);
  const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,25,18)}px 'Playfair Display'`,"#111111",.8);
  text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 22px 'Playfair Display'","#FFFFFF");
