@@ -12,11 +12,13 @@
  function draw(){
  const C=config.colors;ctx.clearRect(0,0,1080,1350);
  // Full-bleed user-supplied Covenant Summit artwork, softened behind the live flyer content.
- if(backgroundImage.complete&&backgroundImage.naturalWidth){ctx.save();ctx.filter="blur(3px)";ctx.drawImage(backgroundImage,-28,-28,1136,1406);ctx.restore();}else{const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,C.deep);bg.addColorStop(.58,"#173b31");bg.addColorStop(1,"#0b211c");ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);}
- ctx.fillStyle="rgba(16,43,37,.20)";ctx.fillRect(0,0,1080,1350);
+ if(backgroundImage.complete&&backgroundImage.naturalWidth){ctx.save();ctx.filter="blur(3px)";ctx.drawImage(backgroundImage,-28,-28,1136,1406);ctx.restore();}else{const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,C.deep);bg.addColorStop(.58,"#173B31");bg.addColorStop(1,"#0b211c");ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);}
+ ctx.fillStyle="rgba(16,43,37,.14)";ctx.fillRect(0,0,1080,1350);
  // restrained architectural framing
  ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
+ // White tape gives dark masthead text a clean, high-contrast base.
+ ctx.fillStyle="rgba(255,255,255,.88)";ctx.fillRect(54,78,972,70);
  // Church identity is presented as a prominent, centered masthead
  const fullChurchName=`${config.churchName} ${config.churchSubname}`.toUpperCase();
  trackedText(fullChurchName,540,126,`700 ${fit(fullChurchName,940,58,30)}px 'Playfair Display'`,"#111111",1.5,"center");
@@ -25,7 +27,7 @@
  const themeCenter=298;
  ctx.fillStyle="rgba(197,164,92,.16)";ctx.fillRect(themeCenter-65,220,130,34);
  ctx.strokeStyle=C.gold;ctx.lineWidth=1.5;ctx.strokeRect(themeCenter-65,220,130,34);
- text("THEME",themeCenter,243,"italic 700 19px 'Playfair Display'","#ffffff","center");
+ text("THEME",themeCenter,243,"italic 700 19px 'Playfair Display'","#FFFFFF","center");
  ctx.fillStyle=C.gold;ctx.fillRect(themeCenter-108,236,36,2);
  ctx.fillRect(themeCenter+72,236,36,2);
  // A proper clock face: twelve markers, distinct hands and a clear centre pin
@@ -48,6 +50,8 @@
  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+19,cy+11);ctx.stroke();
  ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();
  ctx.lineCap="butt";
+ // Soft white tape keeps the black headline readable over the artwork.
+ ctx.fillStyle="rgba(255,255,255,.86)";ctx.fillRect(112,382,372,244);
  // Three-line headline, optically centred in the space beside the portrait
   text("TIME",themeCenter,430,`700 ${fit("TIME",390,82,68)}px 'Bodoni Moda'`,"#111111","center");
   text("TO",themeCenter,510,`italic 700 ${fit("TO",390,82,68)}px 'Bodoni Moda'`,"#111111","center");
@@ -56,7 +60,7 @@
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
  if(photo){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();const scale=Math.max(pw/photo.width,ph/photo.height),sw=pw/scale,sh=ph/scale;ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,px,py,pw,ph);ctx.restore();}
- else{ctx.fillStyle="#24483c";ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.fill();text("YOUR PORTRAIT",px+pw/2,py+ph/2,"italic 700 22px 'Playfair Display'","#8a641e","center");}
+ else{ctx.fillStyle="#24483c";ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.fill();text("YOUR PORTRAIT",px+pw/2,py+ph/2,"italic 700 22px 'Playfair Display'","#C5A45C","center");}
  ctx.strokeStyle=C.gold;ctx.lineWidth=4;ctx.strokeRect(px,py,pw,ph);ctx.strokeStyle="rgba(246,242,232,.65)";ctx.lineWidth=1;ctx.strokeRect(px+11,py+11,pw-22,ph-22);
  // Personalised attendee details
  ctx.fillStyle=C.cream;ctx.fillRect(76,810,928,160);ctx.fillStyle=C.gold;ctx.fillRect(76,810,9,160);
@@ -73,6 +77,8 @@
  let secondX=540-(ctx.measureText(attendeePlace).width+ctx.measureText(eventTitle).width)/2;
  ctx.textAlign="left";ctx.fillStyle="#173b31";ctx.fillText(attendeePlace,secondX,932);
  secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#8a641e";ctx.fillText(eventTitle,secondX,932);
+ // White tape panels anchor the date, time and venue details for contrast.
+ ctx.fillStyle="rgba(255,255,255,.90)";ctx.fillRect(60,985,960,104);ctx.fillRect(60,1100,960,144);ctx.fillRect(60,1252,960,42);
  // Date and daily time sit side by side in a balanced two-column row
   text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#111111");
   text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#111111");
