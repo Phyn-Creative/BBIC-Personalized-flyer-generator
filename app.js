@@ -8,7 +8,7 @@
  const backgroundImage=new Image();backgroundImage.src="./covenant-summit-background.jpg";backgroundImage.onload=()=>draw();
  const text=(value,x,y,font,color,align="left")=>{ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(value,x,y)};
  const trackedText=(value,x,y,font,color,spacing=2,align="left")=>{ctx.font=font;ctx.fillStyle=color;const chars=[...value];const width=chars.reduce((n,ch)=>n+ctx.measureText(ch).width,0)+Math.max(0,chars.length-1)*spacing;let px=align==="center"?x-width/2:align==="right"?x-width:x;ctx.textAlign="left";for(const ch of chars){ctx.fillText(ch,px,y);px+=ctx.measureText(ch).width+spacing;}};
- function fit(value,max,font,min=18){let s=font;ctx.font=`700 ${s}px 'DM Sans'`;while(ctx.measureText(value).width>max&&s>min){s--;ctx.font=`700 ${s}px 'DM Sans'`;}return s;}
+ function fit(value,max,font,min=18){let s=font;ctx.font=`700 ${s}px 'Playfair Display'`;while(ctx.measureText(value).width>max&&s>min){s--;ctx.font=`700 ${s}px 'Playfair Display'`;}return s;}
  function draw(){
  const C=config.colors;ctx.clearRect(0,0,1080,1350);
  // Full-bleed user-supplied Covenant Summit artwork, softened behind the live flyer content.
@@ -18,14 +18,14 @@
  ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
  // Church identity is presented as a prominent, centered masthead
- trackedText(config.churchName,540,108,`800 ${fit(config.churchName,940,82,56)}px 'Playfair Display'`,C.cream,4,"center");
- trackedText(config.churchSubname,540,151,`800 ${fit(config.churchSubname,940,38,27)}px 'DM Sans'`,C.gold,4,"center");
+ trackedText(config.churchName,540,108,`800 ${fit(config.churchName,940,82,56)}px 'Playfair Display'`, "#142747",4,"center");
+ trackedText(config.churchSubname,540,151,`800 ${fit(config.churchSubname,940,38,27)}px 'Playfair Display'`, "#315b49",4,"center");
  ctx.fillStyle=C.gold;ctx.fillRect(430,171,220,4);
  // Theme label points directly to the message
  const themeCenter=298;
  ctx.fillStyle="rgba(197,164,92,.16)";ctx.fillRect(themeCenter-65,220,130,34);
  ctx.strokeStyle=C.gold;ctx.lineWidth=1.5;ctx.strokeRect(themeCenter-65,220,130,34);
- text("THEME",themeCenter,243,"700 16px 'DM Sans'",C.gold,"center");
+ text("THEME",themeCenter,243,"italic 700 19px 'Playfair Display'","#8a641e","center");
  ctx.fillStyle=C.gold;ctx.fillRect(themeCenter-108,236,36,2);
  ctx.fillRect(themeCenter+72,236,36,2);
  // A proper clock face: twelve markers, distinct hands and a clear centre pin
@@ -49,41 +49,41 @@
  ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();
  ctx.lineCap="butt";
  // Three-line headline, optically centred in the space beside the portrait
- text("TIME",themeCenter,430,`800 ${fit("TIME",390,76,66)}px 'DM Sans'`,C.cream,"center");
- text("TO",themeCenter,510,`800 ${fit("TO",390,76,66)}px 'DM Sans'`,C.cream,"center");
- text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,91,76)}px 'Playfair Display'`,C.cream,"center");
+ text("TIME",themeCenter,430,`800 ${fit("TIME",390,76,66)}px 'Playfair Display'`,C.cream,"center");
+ text("TO",themeCenter,510,`800 ${fit("TO",390,76,66)}px 'Playfair Display'`,C.cream,"center");
+ text("GATHER",themeCenter,602,`italic 700 ${fit("GATHER",420,91,76)}px 'Playfair Display'`,"#8a641e","center");
  
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
  if(photo){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();const scale=Math.max(pw/photo.width,ph/photo.height),sw=pw/scale,sh=ph/scale;ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,px,py,pw,ph);ctx.restore();}
- else{ctx.fillStyle="#24483c";ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.fill();text("YOUR PORTRAIT",px+pw/2,py+ph/2,"700 20px 'DM Sans'","#c5a45c","center");}
+ else{ctx.fillStyle="#24483c";ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.fill();text("YOUR PORTRAIT",px+pw/2,py+ph/2,"700 20px 'Playfair Display'","#c5a45c","center");}
  ctx.strokeStyle=C.gold;ctx.lineWidth=4;ctx.strokeRect(px,py,pw,ph);ctx.strokeStyle="rgba(246,242,232,.65)";ctx.lineWidth=1;ctx.strokeRect(px+11,py+11,pw-22,ph-22);
  // Personalised attendee details
  ctx.fillStyle=C.cream;ctx.fillRect(76,810,928,160);ctx.fillStyle=C.gold;ctx.fillRect(76,810,9,160);
  // Centre the attendee statement and use distinct accent colours for the name and event
  const attendeeName=(nameInput.value.trim()||"YOUR NAME").toUpperCase();
- const firstParts=[{value:"I, ",color:C.deep},{value:attendeeName,color:"#a77b32"},{value:" from",color:C.deep}];
- ctx.font=`700 ${fit("I "+attendeeName+" from",850,43,25)}px 'DM Sans'`;
+ const firstParts=[{value:"I, ",color:"#142747"},{value:attendeeName,color:"#8a641e"},{value:" from",color:"#142747"}];
+ ctx.font=`700 ${fit("I "+attendeeName+" from",850,43,25)}px 'Playfair Display'`;
  let firstX=540-firstParts.reduce((sum,p)=>sum+ctx.measureText(p.value).width,0)/2;
  ctx.textAlign="left";firstParts.forEach(p=>{ctx.fillStyle=p.color;ctx.fillText(p.value,firstX,875);firstX+=ctx.measureText(p.value).width;});
  const attendeePlace=(locationInput.value.trim()||"YOUR LOCATION").toUpperCase()+" is attending ";
  const eventTitle=config.programmeName.toUpperCase();
- const secondFont=`700 ${fit(attendeePlace+eventTitle,850,35,21)}px 'DM Sans'`;
+ const secondFont=`700 ${fit(attendeePlace+eventTitle,850,35,21)}px 'Playfair Display'`;
  ctx.font=secondFont;
  let secondX=540-(ctx.measureText(attendeePlace).width+ctx.measureText(eventTitle).width)/2;
- ctx.textAlign="left";ctx.fillStyle="#315b49";ctx.fillText(attendeePlace,secondX,932);
- secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#a77b32";ctx.fillText(eventTitle,secondX,932);
+ ctx.textAlign="left";ctx.fillStyle="#173b31";ctx.fillText(attendeePlace,secondX,932);
+ secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#8a641e";ctx.fillText(eventTitle,secondX,932);
  // Date and daily time sit side by side in a balanced two-column row
- text("DATE",76,1018,"700 13px 'DM Sans'","#d7c28f");
- text(config.date,76,1064,`800 ${fit(config.date,500,32,23)}px 'DM Sans'`,C.cream);
+ text("DATE",76,1018,"italic 700 16px 'Playfair Display'","#8a641e");
+ text(config.date,76,1064,`700 ${fit(config.date,500,32,23)}px 'Playfair Display'`,"#142747");
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(610,1004,2,76);
- text("TIME",656,1018,"700 13px 'DM Sans'","#d7c28f");
- trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"800 27px 'DM Sans'",C.cream,2);
+ text("TIME",656,1018,"700 13px 'Playfair Display'","#d7c28f");
+ trackedText(config.eventTime || "5:00 PM DAILY",656,1064,"700 29px 'Playfair Display'","#142747",2);
  ctx.fillStyle="rgba(197,164,92,.55)";ctx.fillRect(76,1090,928,2);
- text("VENUE",76,1130,"700 13px 'DM Sans'","#d7c28f");
- trackedText(config.venueName,76,1180,`800 ${fit(config.venueName,925,27,19)}px 'DM Sans'`,C.cream,1.5);
- const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,18,14)}px 'DM Sans'`,"#d0d6cf",.8);
- text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"700 15px 'DM Sans'","#e2d4ad");
+ text("VENUE",76,1130,"700 13px 'Playfair Display'","#d7c28f");
+ trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,27,19)}px 'Playfair Display'`,"#142747",1.5);
+ const addr=config.venueAddress;trackedText(addr,76,1220,`600 ${fit(addr,925,21,16)}px 'Playfair Display'`,"#173b31",.8);
+ text("YOU ARE INVITED. COME EXPECTANT.",76,1280,"italic 700 18px 'Playfair Display'","#8a641e");
  }
  function err(message){errorMessage.textContent=message;}
  function setReady(){generated=true;emptyOverlay.hidden=true;downloadButton.disabled=whatsappButton.disabled=false;}
