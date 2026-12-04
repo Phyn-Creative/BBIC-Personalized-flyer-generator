@@ -17,7 +17,7 @@
  if(backgroundImage.complete&&backgroundImage.naturalWidth){
    const scale=Math.max(1080/backgroundImage.naturalWidth,1350/backgroundImage.naturalHeight);
    const sw=1080/scale,sh=1350/scale;
-   ctx.drawImage(backgroundImage,(backgroundImage.naturalWidth-sw)/2,(backgroundImage.naturalHeight-sh)/2,sw,sh,0,0,1080,1350);
+   ctx.drawImage(backgroundImage,(backgroundImage.naturalWidth-sw)/2,0,sw,sh,0,0,1080,1350);
    // Dark translucent wash keeps all flyer wording clear while allowing the auditorium to remain visible.
    ctx.fillStyle="rgba(5,20,16,.48)";ctx.fillRect(0,0,1080,1350);
  }else{
