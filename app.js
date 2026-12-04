@@ -13,15 +13,21 @@
  function fit(value,max,font,min=18){let s=font;ctx.font=`700 ${s}px 'Playfair Display'`;while(ctx.measureText(value).width>max&&s>min){s--;ctx.font=`700 ${s}px 'Playfair Display'`;}return s;}
  function draw(){
  const C=config.colors;ctx.clearRect(0,0,1080,1350);
- // Full-bleed user-supplied Covenant Summit artwork, softened behind the live flyer content.
- if(backgroundImage.complete&&backgroundImage.naturalWidth){ctx.save();ctx.globalAlpha=0.5;ctx.filter="blur(6px)";ctx.drawImage(backgroundImage,-28,-28,1136,1406);ctx.restore();}else{const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,C.deep);bg.addColorStop(.58,"#173B31");bg.addColorStop(1,"#0b211c");ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);}
- ctx.fillStyle="rgba(16,43,37,.14)";ctx.fillRect(0,0,1080,1350);
- // Subtle glossy varnish: luminous edge highlights and a soft diagonal sheen, without obscuring the original artwork.
- const gloss=ctx.createLinearGradient(0,0,1080,900);gloss.addColorStop(0,"rgba(255,255,255,.20)");gloss.addColorStop(.22,"rgba(255,255,255,.055)");gloss.addColorStop(.48,"rgba(255,255,255,0)");gloss.addColorStop(.78,"rgba(255,255,255,.035)");gloss.addColorStop(1,"rgba(0,0,0,.10)");ctx.fillStyle=gloss;ctx.fillRect(0,0,1080,1350);
- const sheen=ctx.createLinearGradient(0,0,760,1350);sheen.addColorStop(0,"rgba(255,255,255,.12)");sheen.addColorStop(.16,"rgba(255,255,255,.035)");sheen.addColorStop(.34,"rgba(255,255,255,0)");sheen.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=sheen;ctx.fillRect(0,0,1080,1350);
- // restrained architectural framing
- ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
- ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
+ // New block-colour background: deep emerald with quiet champagne-gold ornamentation.
+ const bg=ctx.createLinearGradient(0,0,1080,1350);
+ bg.addColorStop(0,"#17483B");bg.addColorStop(.52,"#123D32");bg.addColorStop(1,"#0B2D25");
+ ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ // Very subtle tonal glow keeps the solid colour rich without competing with the flyer content.
+ const glow=ctx.createRadialGradient(540,430,80,540,430,850);
+ glow.addColorStop(0,"rgba(255,255,255,.055)");glow.addColorStop(1,"rgba(0,0,0,.10)");
+ ctx.fillStyle=glow;ctx.fillRect(0,0,1080,1350);
+ // Delicate gold linework: restrained corner flourishes and soft concentric curves.
+ ctx.save();ctx.strokeStyle="rgba(198,166,106,.22)";ctx.lineWidth=2;
+ for(let r=130;r<=370;r+=48){ctx.beginPath();ctx.arc(1080,250,r,0,Math.PI*2);ctx.stroke();}
+ for(let r=110;r<=300;r+=48){ctx.beginPath();ctx.arc(0,1190,r,0,Math.PI*2);ctx.stroke();}
+ ctx.strokeStyle="rgba(198,166,106,.14)";ctx.lineWidth=1;
+ for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(0,170+i*18);ctx.lineTo(220-i*12,0);ctx.stroke();ctx.beginPath();ctx.moveTo(1080,1180+i*18);ctx.lineTo(850+i*12,1350);ctx.stroke();}
+ ctx.restore();
  // Church identity is presented as a prominent, centered masthead
  const fullChurchName=`${config.churchName} ${config.churchSubname}`.toUpperCase();
  trackedText(fullChurchName,540,126,`800 ${fit(fullChurchName,940,66,32)}px 'Playfair Display'`,"#173B5E",2,"center");
