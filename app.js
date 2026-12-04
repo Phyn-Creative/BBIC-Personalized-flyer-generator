@@ -13,14 +13,18 @@
  function fit(value,max,font,min=18){let s=font;ctx.font=`700 ${s}px 'Playfair Display'`;while(ctx.measureText(value).width>max&&s>min){s--;ctx.font=`700 ${s}px 'Playfair Display'`;}return s;}
  function draw(){
  const C=config.colors;ctx.clearRect(0,0,1080,1350);
- // New block-colour background: deep emerald with quiet champagne-gold ornamentation.
- const bg=ctx.createLinearGradient(0,0,1080,1350);
- bg.addColorStop(0,"#17483B");bg.addColorStop(.52,"#123D32");bg.addColorStop(1,"#0B2D25");
- ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
- // Very subtle tonal glow keeps the solid colour rich without competing with the flyer content.
- const glow=ctx.createRadialGradient(540,430,80,540,430,850);
- glow.addColorStop(0,"rgba(255,255,255,.055)");glow.addColorStop(1,"rgba(0,0,0,.10)");
- ctx.fillStyle=glow;ctx.fillRect(0,0,1080,1350);
+ // Use the uploaded auditorium photograph as the full flyer background.
+ if(backgroundImage.complete&&backgroundImage.naturalWidth){
+   const scale=Math.max(1080/backgroundImage.naturalWidth,1350/backgroundImage.naturalHeight);
+   const sw=1080/scale,sh=1350/scale;
+   ctx.drawImage(backgroundImage,(backgroundImage.naturalWidth-sw)/2,(backgroundImage.naturalHeight-sh)/2,sw,sh,0,0,1080,1350);
+   // Dark translucent wash keeps all flyer wording clear while allowing the auditorium to remain visible.
+   ctx.fillStyle="rgba(5,20,16,.48)";ctx.fillRect(0,0,1080,1350);
+ }else{
+   const bg=ctx.createLinearGradient(0,0,1080,1350);
+   bg.addColorStop(0,"#17483B");bg.addColorStop(.52,"#123D32");bg.addColorStop(1,"#0B2D25");
+   ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ }
  // Delicate gold linework: restrained corner flourishes and soft concentric curves.
  ctx.save();ctx.strokeStyle="rgba(198,166,106,.22)";ctx.lineWidth=2;
  for(let r=130;r<=370;r+=48){ctx.beginPath();ctx.arc(1080,250,r,0,Math.PI*2);ctx.stroke();}
