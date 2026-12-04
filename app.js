@@ -8,14 +8,17 @@
  const cropModal=document.getElementById("cropModal"),cropCanvas=document.getElementById("cropCanvas"),cropCtx=cropCanvas.getContext("2d"),cropZoomInput=document.getElementById("cropZoom"),cropApply=document.getElementById("cropApply"),cropCancel=document.getElementById("cropCancel");
  document.getElementById("brandChurch").textContent=config.churchName;document.querySelector(".brand small").textContent=config.churchSubname;
  const backgroundImage=new Image();backgroundImage.src="./covenant-summit-background.jpg";backgroundImage.onload=()=>draw();
- const text=(value,x,y,font,color,align="left")=>{ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(value,x,y)};
- const trackedText=(value,x,y,font,color,spacing=2,align="left")=>{ctx.font=font;ctx.fillStyle=color;const chars=[...value];const width=chars.reduce((n,ch)=>n+ctx.measureText(ch).width,0)+Math.max(0,chars.length-1)*spacing;let px=align==="center"?x-width/2:align==="right"?x-width:x;ctx.textAlign="left";for(const ch of chars){ctx.fillText(ch,px,y);px+=ctx.measureText(ch).width+spacing;}};
+ const text=(value,x,y,font,color,align="left")=>{ctx.save();ctx.font=font;ctx.textAlign=align;ctx.lineJoin="round";ctx.shadowColor=/^(#fff|white)/i.test(color)?"rgba(0,0,0,.62)":"rgba(0,0,0,.30)";ctx.shadowBlur=3;ctx.shadowOffsetY=1.5;ctx.lineWidth=1.1;ctx.strokeStyle=/^(#fff|white)/i.test(color)?"rgba(0,0,0,.28)":"rgba(255,255,255,.18)";ctx.strokeText(value,x,y);ctx.fillStyle=color;ctx.fillText(value,x,y);ctx.restore()};
+ const trackedText=(value,x,y,font,color,spacing=2,align="left")=>{ctx.save();ctx.font=font;ctx.fillStyle=color;ctx.lineJoin="round";ctx.shadowColor=/^(#fff|white)/i.test(color)?"rgba(0,0,0,.62)":"rgba(0,0,0,.30)";ctx.shadowBlur=3;ctx.shadowOffsetY=1.5;const chars=[...value];const width=chars.reduce((n,ch)=>n+ctx.measureText(ch).width,0)+Math.max(0,chars.length-1)*spacing;let px=align==="center"?x-width/2:align==="right"?x-width:x;ctx.textAlign="left";for(const ch of chars){ctx.strokeStyle=/^(#fff|white)/i.test(color)?"rgba(0,0,0,.25)":"rgba(255,255,255,.16)";ctx.lineWidth=1;ctx.strokeText(ch,px,y);ctx.fillText(ch,px,y);px+=ctx.measureText(ch).width+spacing;}ctx.restore();}
  function fit(value,max,font,min=18){let s=font;ctx.font=`700 ${s}px 'Playfair Display'`;while(ctx.measureText(value).width>max&&s>min){s--;ctx.font=`700 ${s}px 'Playfair Display'`;}return s;}
  function draw(){
  const C=config.colors;ctx.clearRect(0,0,1080,1350);
  // Full-bleed user-supplied Covenant Summit artwork, softened behind the live flyer content.
  if(backgroundImage.complete&&backgroundImage.naturalWidth){ctx.save();ctx.globalAlpha=0.5;ctx.filter="blur(6px)";ctx.drawImage(backgroundImage,-28,-28,1136,1406);ctx.restore();}else{const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,C.deep);bg.addColorStop(.58,"#173B31");bg.addColorStop(1,"#0b211c");ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);}
  ctx.fillStyle="rgba(16,43,37,.14)";ctx.fillRect(0,0,1080,1350);
+ // Subtle glossy varnish: luminous edge highlights and a soft diagonal sheen, without obscuring the original artwork.
+ const gloss=ctx.createLinearGradient(0,0,1080,900);gloss.addColorStop(0,"rgba(255,255,255,.20)");gloss.addColorStop(.22,"rgba(255,255,255,.055)");gloss.addColorStop(.48,"rgba(255,255,255,0)");gloss.addColorStop(.78,"rgba(255,255,255,.035)");gloss.addColorStop(1,"rgba(0,0,0,.10)");ctx.fillStyle=gloss;ctx.fillRect(0,0,1080,1350);
+ const sheen=ctx.createLinearGradient(0,0,760,1350);sheen.addColorStop(0,"rgba(255,255,255,.12)");sheen.addColorStop(.16,"rgba(255,255,255,.035)");sheen.addColorStop(.34,"rgba(255,255,255,0)");sheen.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=sheen;ctx.fillRect(0,0,1080,1350);
  // restrained architectural framing
  ctx.strokeStyle="rgba(197,164,92,.22)";ctx.lineWidth=2;for(let r=150;r<420;r+=48){ctx.beginPath();ctx.arc(1050,260,r,0,Math.PI*2);ctx.stroke();}
  ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1294);ctx.strokeStyle="rgba(246,242,232,.25)";ctx.lineWidth=1;ctx.strokeRect(42,42,996,1266);
@@ -36,12 +39,13 @@
  ctx.strokeStyle="rgba(197,164,92,.65)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,cr-7,0,Math.PI*2);ctx.stroke();
  for(let a=0;a<12;a++){const ang=a*Math.PI/6,major=a%3===0,inner=major?cr-13:cr-10,outer=cr-5;ctx.strokeStyle=major?C.cream:C.gold;ctx.lineWidth=major?2.5:1.4;ctx.beginPath();ctx.moveTo(cx+Math.sin(ang)*inner,cy-Math.cos(ang)*inner);ctx.lineTo(cx+Math.sin(ang)*outer,cy-Math.cos(ang)*outer);ctx.stroke();}
  ctx.lineCap="round";ctx.strokeStyle=C.cream;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy+3);ctx.lineTo(cx-1,cy-20);ctx.stroke();ctx.strokeStyle=C.gold;ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+19,cy+11);ctx.stroke();ctx.fillStyle=C.cream;ctx.beginPath();ctx.arc(cx,cy,4.5,0,Math.PI*2);ctx.fill();ctx.lineCap="butt";
- // Elegant handwritten display lettering gives the theme a graceful, expressive finish
+ // Bold, crisp display lettering for a stronger and more legible theme headline
  ctx.save();
- ctx.shadowColor="rgba(23,59,49,.18)";ctx.shadowBlur=8;ctx.shadowOffsetY=3;
- text("Time",themeCenter,438,"700 116px 'Dancing Script'","#173B31","center");
- text("to",themeCenter,520,"700 104px 'Dancing Script'","#173B31","center");
- text("Gather",themeCenter,620,"700 142px 'Dancing Script'","#173B31","center");
+ ctx.shadowColor="rgba(8,35,27,.48)";ctx.shadowBlur=4;ctx.shadowOffsetY=2;
+ ctx.lineJoin="round";ctx.strokeStyle="rgba(255,255,255,.30)";ctx.lineWidth=1.4;
+ text("Time",themeCenter,438,"700 104px 'Cinzel'","#123D2E","center");
+ text("to",themeCenter,520,"700 88px 'Cinzel'","#123D2E","center");
+ text("Gather",themeCenter,620,"700 112px 'Cinzel'","#123D2E","center");
  ctx.restore();
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
