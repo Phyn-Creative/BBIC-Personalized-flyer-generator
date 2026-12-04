@@ -7,7 +7,7 @@
  let photo=null,generated=false,cropImage=null,cropZoom=1,cropOffsetX=0,cropOffsetY=0,cropDragging=false,cropPointerX=0,cropPointerY=0;
  const cropModal=document.getElementById("cropModal"),cropCanvas=document.getElementById("cropCanvas"),cropCtx=cropCanvas.getContext("2d"),cropZoomInput=document.getElementById("cropZoom"),cropApply=document.getElementById("cropApply"),cropCancel=document.getElementById("cropCancel");
  document.getElementById("brandChurch").textContent=config.churchName;document.querySelector(".brand small").textContent=config.churchSubname;
- const backgroundImage=new Image();backgroundImage.src="./covenant-summit-background.jpg";backgroundImage.onload=()=>draw();
+ const backgroundImage=new Image();backgroundImage.src="./WhatsApp%20Image%202026-12-04%20at%2015.09.26.jpeg";backgroundImage.onload=()=>draw();
  const text=(value,x,y,font,color,align="left")=>{ctx.save();ctx.font=font;ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(value,x,y);ctx.restore()};
  const trackedText=(value,x,y,font,color,spacing=2,align="left")=>{ctx.save();ctx.font=font;ctx.fillStyle=color;const chars=[...value];const width=chars.reduce((n,ch)=>n+ctx.measureText(ch).width,0)+Math.max(0,chars.length-1)*spacing;let px=align==="center"?x-width/2:align==="right"?x-width:x;ctx.textAlign="left";for(const ch of chars){ctx.fillText(ch,px,y);px+=ctx.measureText(ch).width+spacing;}ctx.restore();}
  function fit(value,max,font,min=18){let s=font;ctx.font=`700 ${s}px 'Playfair Display'`;while(ctx.measureText(value).width>max&&s>min){s--;ctx.font=`700 ${s}px 'Playfair Display'`;}return s;}
