@@ -32,10 +32,7 @@
  ctx.strokeStyle="rgba(198,166,106,.14)";ctx.lineWidth=1;
  for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(0,170+i*18);ctx.lineTo(220-i*12,0);ctx.stroke();ctx.beginPath();ctx.moveTo(1080,1180+i*18);ctx.lineTo(850+i*12,1350);ctx.stroke();}
  ctx.restore();
- // Church identity is presented as a prominent, centered masthead
- const fullChurchName=`${config.churchName} ${config.churchSubname}`.toUpperCase();
- trackedText(fullChurchName,540,126,`800 ${fit(fullChurchName,940,78,38)}px 'Playfair Display'`,"#000000",2,"center");
- ctx.fillStyle=C.gold;ctx.fillRect(430,171,220,4);
+ // Church name is intentionally omitted from the flyer text.
  // Theme label points directly to the message
  const themeCenter=298;
  ctx.fillStyle="rgba(197,164,92,.16)";ctx.fillRect(themeCenter-65,220,130,34);
@@ -70,7 +67,7 @@
  ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(76,1090,928,2);
  // Venue label, auditorium name and address are all black
  text("VENUE",76,1130,"italic 700 20px 'Playfair Display'","#C6A66A");
- trackedText(config.venueName,76,1180,`700 ${fit(config.venueName,925,33,22)}px 'Playfair Display'`,"#FFFFFF",1.5);
+ trackedText(config.venueName,76,1180,`800 ${fit(config.venueName,925,46,30)}px 'Playfair Display'`,"#FFFFFF",1.5);
  const addr=config.venueAddress;trackedText(addr,76,1220,`800 ${fit(addr,925,27,19)}px 'Playfair Display'`,"#FFFFFF",.8);
  }
  function err(message){errorMessage.textContent=message;}
