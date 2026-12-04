@@ -57,12 +57,12 @@
  // Personalised attendee details
  ctx.fillStyle=C.cream;ctx.fillRect(76,810,928,160);ctx.fillStyle=C.gold;ctx.fillRect(76,810,9,160);
  const attendeeName=(nameInput.value.trim()||"YOUR NAME").toUpperCase();
- const firstParts=[{value:"I, ",color:"#FFFFFF"},{value:attendeeName,color:"#C6A66A"},{value:" from",color:"#FFFFFF"}];
+ const firstParts=[{value:"I, ",color:"#111111"},{value:attendeeName,color:"#C6A66A"},{value:" from",color:"#111111"}];
  ctx.font=`700 ${fit("I "+attendeeName+" from",850,50,28)}px 'Playfair Display'`;
  let firstX=540-firstParts.reduce((sum,p)=>sum+ctx.measureText(p.value).width,0)/2;ctx.textAlign="left";firstParts.forEach(p=>{ctx.fillStyle=p.color;ctx.fillText(p.value,firstX,875);firstX+=ctx.measureText(p.value).width;});
  const attendeePlace=(locationInput.value.trim()||"YOUR LOCATION").toUpperCase()+" is attending ",eventTitle=config.programmeName.toUpperCase();
  const secondFont=`700 ${fit(attendeePlace+eventTitle,850,41,24)}px 'Playfair Display'`;ctx.font=secondFont;
- let secondX=540-(ctx.measureText(attendeePlace).width+ctx.measureText(eventTitle).width)/2;ctx.textAlign="left";ctx.fillStyle="#FFFFFF";ctx.fillText(attendeePlace,secondX,932);secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#C6A66A";ctx.fillText(eventTitle,secondX,932);
+ let secondX=540-(ctx.measureText(attendeePlace).width+ctx.measureText(eventTitle).width)/2;ctx.textAlign="left";ctx.fillStyle="#111111";ctx.fillText(attendeePlace,secondX,932);secondX+=ctx.measureText(attendeePlace).width;ctx.fillStyle="#C6A66A";ctx.fillText(eventTitle,secondX,932);
  // Date and daily time sit side by side in a balanced two-column row
  text("DATE",76,1018,"italic 700 20px 'Playfair Display'","#FFFFFF");
  text(config.date,76,1064,`700 ${fit(config.date,500,38,26)}px 'Playfair Display'`,"#FFFFFF");
