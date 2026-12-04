@@ -34,7 +34,7 @@
  ctx.restore();
  // Church identity is presented as a prominent, centered masthead
  const fullChurchName=`${config.churchName} ${config.churchSubname}`.toUpperCase();
- trackedText(fullChurchName,540,126,`800 ${fit(fullChurchName,940,78,38)}px 'Playfair Display'`,"#0B2D25",2,"center");
+ trackedText(fullChurchName,540,126,`800 ${fit(fullChurchName,940,78,38)}px 'Playfair Display'`,"#000000",2,"center");
  ctx.fillStyle=C.gold;ctx.fillRect(430,171,220,4);
  // Theme label points directly to the message
  const themeCenter=298;
@@ -44,9 +44,9 @@
  ctx.fillStyle=C.gold;ctx.fillRect(themeCenter-108,236,36,2);
  ctx.fillRect(themeCenter+72,236,36,2);
  // Bold, crisp display lettering for a stronger and more legible theme headline
- text("Time",themeCenter,410,"700 122px 'Cinzel'","#111111","center");
- text("to",themeCenter,500,"700 100px 'Cinzel'","#0B2D25","center");
- text("Gather",themeCenter,610,"700 130px 'Cinzel'","#0B2D25","center");
+ text("Time",themeCenter,410,"700 122px 'Cinzel'","#B3261E","center");
+ text("to",themeCenter,500,"700 100px 'Cinzel'","#B3261E","center");
+ text("Gather",themeCenter,610,"700 130px 'Cinzel'","#B3261E","center");
  // Portrait sits in its own right-hand column and never crosses the theme
  const px=560,py=225,pw=444,ph=570;
  if(photo){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();const scale=Math.max(pw/photo.width,ph/photo.height),sw=pw/scale,sh=ph/scale;ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,px,py,pw,ph);ctx.restore();}
