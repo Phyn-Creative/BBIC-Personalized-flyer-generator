@@ -35,11 +35,9 @@
  // Church name is intentionally omitted from the flyer text.
  // Theme label points directly to the message
  const themeCenter=298;
- ctx.fillStyle="rgba(197,164,92,.16)";ctx.fillRect(themeCenter-65,220,130,34);
- ctx.strokeStyle=C.gold;ctx.lineWidth=1.5;ctx.strokeRect(themeCenter-65,220,130,34);
- text("THEME",themeCenter,243,"italic 700 26px 'Playfair Display'","#FFFFFF","center");
- ctx.fillStyle=C.gold;ctx.fillRect(themeCenter-108,236,36,2);
- ctx.fillRect(themeCenter+72,236,36,2);
+ ctx.fillStyle="rgba(197,164,92,.16)";ctx.fillRect(themeCenter-76,286,152,42);
+ ctx.strokeStyle=C.gold;ctx.lineWidth=1.5;ctx.strokeRect(themeCenter-76,286,152,42);
+ text("THEME",themeCenter,316,"italic 700 34px 'Playfair Display'","#FFFFFF","center");
  // Bold, crisp display lettering for a stronger and more legible theme headline
  text("Time",themeCenter,410,"700 122px 'Cinzel'","#B3261E","center");
  text("to",themeCenter,500,"700 100px 'Cinzel'","#B3261E","center");
